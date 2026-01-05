@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Kumar | Software Engineer</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ====================================================== */
+/* ================== GOOGLE-STYLE THEME ================= */
+/* ====================================================== */
+:root{
+    --bg:#f8f9fa;
+    --text:#202124;
+    --muted:#5f6368;
+    --card:#ffffff;
+    --border:#dadce0;
+    --accent:#1a73e8;
+    --shadow:rgba(0,0,0,0.08);
+}
+
+/* ====================================================== */
+/* ================== GLOBAL RESET ===================== */
+/* ====================================================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Google Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* ====================================================== */
+/* ================== LIVE BACKGROUND ================= */
+/* ====================================================== */
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.bg span{
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    opacity:0.3;
+    background:linear-gradient(45deg,var(--accent),#34a853,#fbbc05);
+    animation:float 30s linear infinite;
+}
+
+.bg span:nth-child(1){width:300px;height:300px;top:10%;left:20%;animation-duration:35s;}
+.bg span:nth-child(2){width:200px;height:200px;top:70%;left:80%;animation-duration:40s;}
+.bg span:nth-child(3){width:250px;height:250px;top:40%;left:50%;animation-duration:45s;}
+.bg span:nth-child(4){width:150px;height:150px;top:20%;left:70%;animation-duration:50s;}
+
+@keyframes float{
+    0%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(-100px) rotate(180deg);}
+    100%{transform:translateY(0px) rotate(360deg);}
+}
+
+/* ====================================================== */
+/* ================== NAVBAR ========================== */
+/* ====================================================== */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 40px;
+    z-index:1000;
+}
+
+nav h2{
+    font-size:18px;
+    font-weight:600;
+}
+
+nav h2 span{color:var(--accent)}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li a{
+    margin-left:28px;
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:var(--accent);
+}
+
+/* ====================================================== */
+/* ================== HERO ============================ */
+/* ====================================================== */
+/* ================== HERO ============================ */
+.hero{
+    min-height:100vh;
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:120px 40px 40px;
+    overflow:hidden;
+}
+
+.hero h1{
+    font-size:64px; /* naam bada kiya */
+    font-weight:800;
+    letter-spacing:-0.5px;
+}
+
+.hero h1 span{
+    color:var(--accent);
+}
+
+.typing{
+    display:inline-block;
+    border-right:3px solid var(--accent); /* cursor thoda bada */
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 3s steps(30) forwards, blink 0.8s step-end infinite alternate;
+    font-weight:600;
+    font-size:22px; /* typing text bada kiya */
+    margin-top:14px;
+}
+
+/* ====================================================== */
+/* ================== SECTION HEADINGS ================= */
+section h2{
+    font-size:28px; /* headings bada kiya */
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+section h2 i{
+    color:var(--accent);
+    font-size:20px; /* icon thoda bada */
+}
+
+/* ================== SKILLS ========================= */
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); /* boxes aur bade */
+    gap:24px; /* gap bada kiya */
+}
+
+.skill{
+    padding:36px 24px; /* padding bada kiya */
+    border:1px solid var(--border);
+    border-radius:14px;
+    font-size:20px; /* font bada kiya */
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    transition:0.3s;
+    position:relative;
+    text-align:center;
+    background: #fff;
+}
+
+.skill i{
+    font-size:32px; /* icon aur bada */
+}
+
+.skill:hover{
+    transform:scale(1.08);
+    box-shadow:0 10px 25px var(--shadow);
+}
+
+
+/* ====================================================== */
+/* ================== TYPING ANIMATION ================= */
+.typing{
+    display:inline-block;
+    border-right:2px solid var(--accent);
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 3s steps(30) forwards, blink 0.8s step-end infinite alternate;
+    font-weight:500;
+    margin-top:10px;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:260px}
+}
+
+@keyframes blink{
+    50%{border-color:transparent}
+    100%{border-color:var(--accent)}
+}
+
+/* ====================================================== */
+/* ================== SECTION HEADINGS ================= */
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:80px 40px;
+    scroll-margin-top:80px;
+    opacity:0;
+    transform:translateY(30px);
+    transition:all 0.8s ease-out;
+}
+
+section.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+section h2{
+    font-size:24px;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+section h2 i{
+    color:var(--accent);
+    font-size:18px;
+}
+
+/* ====================================================== */
+/* ================== CARDS =========================== */
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    box-shadow:0 4px 12px var(--shadow);
+    transition:0.3s;
+}
+
+.card:hover{
+    box-shadow:0 6px 18px var(--shadow);
+    transform:translateY(-4px);
+}
+
+/* ====================================================== */
+/* ================== SKILLS ========================= */
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;
+}
+
+/* ================== SKILLS ========================= */
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); /* bigger boxes */
+    gap:20px; /* thoda gap increase */
+}
+
+.skill{
+    padding:30px 20px; /* bigger padding */
+    border:1px solid var(--border);
+    border-radius:14px;
+    font-size:18px; /* bada font */
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center; /* center text/icon */
+    gap:12px;
+    transition:0.3s;
+    position:relative;
+    text-align:center;
+    background: #fff;
+}
+
+.skill i{
+    font-size:28px; /* icon bada */
+}
+
+.skill::after{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:var(--accent);
+    border-radius:50%;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    animation:pulse 2s infinite;
+}
+
+.skill:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 20px var(--shadow);
+}
+
+
+@keyframes pulse{
+    0%,100%{transform:translateY(-50%) scale(0.8);}
+    50%{transform:translateY(-50%) scale(1.2);}
+}
+
+/* ====================================================== */
+/* ================== PROJECTS ======================== */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.project{
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#fff;
+    transition:0.3s;
+    position:relative;
+}
+
+.project:hover{
+    transform:translateY(-6px);
+    border-color:var(--accent);
+}
+
+.project h3{
+    font-size:17px;
+    margin-bottom:6px;
+}
+
+.project p{
+    font-size:14px;
+    color:var(--muted);
+}
+
+/* Hover icon effect */
+.project i{
+    position:absolute;
+    top:14px;
+    right:14px;
+    font-size:20px;
+    color:var(--accent);
+    opacity:0;
+    transition:0.3s;
+}
+
+.project:hover i{
+    opacity:1;
+}
+
+/* ====================================================== */
+/* ================== CONTACT ========================= */
+.contact a{
+    display:block;
+    margin-top:10px;
+    text-decoration:none;
+    color:var(--accent);
+    font-weight:500;
+}
+
+.download-resume{
+    display:inline-block;
+    margin-top:16px;
+    padding:10px 16px;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.download-resume:hover{
+    background:#155ab6;
+}
+
+/* ====================================================== */
+/* ================== FOOTER ========================== */
+footer{
+    text-align:center;
+    padding:30px;
+    font-size:14px;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+}
+
+/* ====================================================== */
+/* ================== RESPONSIVE ====================== */
+@media(max-width:768px){
+    nav ul{display:none;}
+    .hero h1{font-size:36px;}
+    section{padding:60px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating background -->
+<div class="bg">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Aman<span>.</span></h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Aman <span>Kumar</span></h1>
+    <div class="typing">Software Developer</div>
+</div>
+
+<!-- ABOUT -->
+<!-- ABOUT -->
+<section id="about">
+    <h2><i class="fa-solid fa-user"></i> About Me</h2>
+    <div class="card">
+        <p>
+            Hello! I’m <strong>Aman Kumar</strong>, a passionate B.Tech student at RISU Bhilai,
+            specializing in software development, web design, and data analysis. I love solving 
+            complex problems and writing clean, efficient code.
+        </p>
+        <p>
+            I have hands-on experience with <strong>C, C++, Python, JavaScript</strong>, and 
+            tools like <strong>MS Word</strong>. I enjoy building small projects that 
+            strengthen my understanding of algorithms and software architecture.
+        </p>
+        <p>
+            My goal is to become a full-stack developer with expertise in scalable systems 
+            and innovative applications. I’m a fast learner, detail-oriented, and enjoy 
+            collaborating on team projects.
+        </p>
+        <p>
+            Outside of coding, I like exploring technology trends, learning new programming 
+            languages, and contributing to open-source projects.
+        </p>
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<!-- ABOUT -->
+<section id="about">
+    <h2><i class="fa-solid fa-user"></i> About</h2>
+    <div class="card">
+        B.Tech student at RISU Bhilai, passionate about software engineering,
+        algorithms, and building scalable software.
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2><i class="fa-solid fa-diagram-project"></i> Projects</h2>
+    <div class="projects">
+        <div class="project">
+            <h3>Student Management System</h3>
+            <p>Console-based system in C/C++ for managing student records efficiently.</p>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+        <div class="project">
+            <h3>Basic Calculator</h3>
+            <p>Calculator built in Python/JS with clean logic and error handling.</p>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+        <div class="project">
+            <h3>GitHub Repo Placeholder</h3>
+            <p>Future projects will auto-sync from GitHub for showcase.</p>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+    <div class="card">
+        <strong>B.Tech (Computer Science)</strong><br>RISU Bhilai
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2><i class="fa-solid fa-envelope"></i> Contact</h2>
+    <div class="card contact">
+        <a href="mailto:amangupta979880@gmail.com">amangupta979880@gmail.com</a>
+        <a href="https://www.linkedin.com/in/aman-kumar-467856399" target="_blank">LinkedIn Profile</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Aman Kumar · Software Engineer
+</footer>
+
+<script>
+// ======================================================
+// ================= SCROLL REVEAL =====================
+// ======================================================
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+    sections.forEach(sec=>{
+        const top = sec.getBoundingClientRect().top;
+        const height = window.innerHeight;
+        if(top < height - 100){
+            sec.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
